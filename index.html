@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2: Quiz</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        #quiz-container {
+            background-color: #fdf5ef;
+            padding: 30px;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 700px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-top: 0;
+            font-weight: normal;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .options-group {
+            margin: 20px 0;
+        }
+
+        .option-label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            transform: scale(1.5);
+            margin-right: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+            background-color: #e0e0e0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #d0d0d0;
+        }
+
+        .result-text {
+            font-size: 28px;
+            text-align: center;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="quiz-container">
+        </div>
+
+    <script>
+        const questions = [
+            {
+                text: '1) How many letters are there in the word "Hello"?',
+                answers: ['5', '2'],
+                correctIndex: 0
+            },
+            {
+                text: '2) How many letters are there in the word "World"?',
+                answers: ['4', '5'],
+                correctIndex: 1 
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const container = document.getElementById('quiz-container');
+
+        function renderQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                showResults();
+                return;
+            }
+
+            const q = questions[currentQuestionIndex];
+            const isLastQuestion = currentQuestionIndex === questions.length - 1;
+
+            let optionsHtml = '';
+            q.answers.forEach((ans, index) => {
+                optionsHtml += `
+                    <label class="option-label">
+                        <input type="radio" name="answer" value="${index}">
+                        ${ans}
+                    </label>
+                `;
+            });
+
+            container.innerHTML = `
+                <h2>${q.text}</h2>
+                <div class="options-group">
+                    ${optionsHtml}
+                </div>
+                <button id="nextBtn">${isLastQuestion ? 'Finish' : 'Next'}</button>
+            `;
+
+            document.getElementById('nextBtn').addEventListener('click', handleNext);
+        }
+
+        function handleNext() {
+            const selectedOption = document.querySelector('input[name="answer"]:checked');
+
+            if (!selectedOption) {
+                alert("Please select an answer!");
+                return;
+            }
+
+            const answerIndex = parseInt(selectedOption.value);
+            if (answerIndex === questions[currentQuestionIndex].correctIndex) {
+                score++;
+            }
+
+            currentQuestionIndex++;
+            renderQuestion();
+        }
+
+        function showResults() {
+            container.innerHTML = `
+                <div class="result-text">
+                    Result: ${score} correct answers to ${questions.length} questions.
+                </div>
+            `;
+        }
+
+        renderQuestion();
+    </script>
+</body>
+</html>
